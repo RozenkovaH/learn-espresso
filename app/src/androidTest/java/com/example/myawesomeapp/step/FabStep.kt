@@ -29,4 +29,5 @@ class FabStep {
             .check(matches(isDisplayed()))
             .perform(swipeRight())
     }
+
 }

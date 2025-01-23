@@ -71,4 +71,5 @@ class MenuStep {
         menuElement.menuSlideshowButton()
             .check(matches(isChecked()))
     }
+
 }

@@ -18,4 +18,5 @@ class NotificationStep {
             .check(matches(isDisplayed()))
             .perform(swipeRight())
     }
+
 }

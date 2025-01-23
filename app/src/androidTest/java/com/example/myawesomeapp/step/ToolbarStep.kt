@@ -37,5 +37,4 @@ class ToolbarStep {
         toolbarElement.toolbarMenuHeading("Slideshow")
             .check(matches(isDisplayed()))
     }
-
 }
