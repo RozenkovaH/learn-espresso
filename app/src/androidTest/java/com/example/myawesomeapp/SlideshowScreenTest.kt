@@ -1,7 +1,8 @@
-package com.example.myawesomeapp
+package com.example.myawesomeapp.com.example.myawesomeapp
 
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.example.myawesomeapp.MainActivity
 import com.example.myawesomeapp.step.MainScreenStep
 import com.example.myawesomeapp.step.NavigationStep
 import com.example.myawesomeapp.step.SlideshowStep

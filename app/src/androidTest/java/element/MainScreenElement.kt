@@ -20,4 +20,28 @@ class MainScreenElement {
     fun navigationMenuButton(): ViewInteraction {
     return onView(withContentDescription("Открыть панель навигации"))
     }
+    // Зеленая кнопка
+    fun greenButton(): ViewInteraction {
+        return onView(
+            allOf(
+                withId(R.id.fab), // Предполагаемый ID для FAB кнопки
+                isDisplayed()
+            )
+        )
+    }
+
+    // Нотификация (Snackbar) - вариант 1: поиск по тексту (надежный способ)
+    fun notification(): ViewInteraction {
+        return onView(
+            allOf(
+                withText("Replace with your own action"),
+                isDisplayed()
+            )
+        )
+    }
+
+    // Контейнер нотификации для свайпа - вариант 1: поиск по тексту
+    fun notificationContainer(): ViewInteraction {
+        return onView(withText("Replace with your own action"))
+    }
 }

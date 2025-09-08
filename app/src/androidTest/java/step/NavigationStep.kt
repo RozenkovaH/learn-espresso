@@ -17,4 +17,20 @@ class NavigationStep {
         navigationElement.slideshowMenuItem()
             .perform(click())
     }
+    // ДОБАВЛЕНО ДЛЯ GALLERY ТЕСТА ↓
+    fun checkGalleryMenuItemIsDisplayed() {
+        navigationElement.galleryMenuItem()
+            .check(matches(isDisplayed()))
+    }
+
+    fun clickGalleryMenuItem() {
+        navigationElement.galleryMenuItem()
+            .perform(click())
+    }
+
+    fun clickHomeMenuItem() {
+        navigationElement.homeMenuItem()
+            .perform(click())
+    }
+    // ДОБАВЛЕНО ДЛЯ GALLERY ТЕСТА ↑
 }
