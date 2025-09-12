@@ -2,7 +2,10 @@ package com.example.myawesomeapp.element
 
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.ViewInteraction
-import androidx.test.espresso.matcher.ViewMatchers.*
+import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
+import androidx.test.espresso.matcher.ViewMatchers.withContentDescription
+import androidx.test.espresso.matcher.ViewMatchers.withId
+import androidx.test.espresso.matcher.ViewMatchers.withText
 import com.example.myawesomeapp.R
 import org.hamcrest.core.AllOf.allOf
 
@@ -18,8 +21,9 @@ class MainScreenElement {
     }
 
     fun navigationMenuButton(): ViewInteraction {
-    return onView(withContentDescription("Открыть панель навигации"))
+        return onView(withContentDescription("Открыть панель навигации"))
     }
+
     // Зеленая кнопка
     fun greenButton(): ViewInteraction {
         return onView(

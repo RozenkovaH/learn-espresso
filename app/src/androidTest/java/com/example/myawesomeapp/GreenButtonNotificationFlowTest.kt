@@ -1,8 +1,8 @@
 package com.example.myawesomeapp
 
 import androidx.test.core.app.ActivityScenario
-import com.example.myawesomeapp.step.MainScreenStep
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.example.myawesomeapp.step.MainScreenStep
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
@@ -25,12 +25,14 @@ class GreenButtonNotificationFlowTest {
         main.checkGreenButtonIsDisplayed()
 
         // 3. Нажать на зеленую кнопку и проверить нотификацию
+        // ИСПРАВЛЕНО: разбиваем цепочку на отдельные вызовы
         main.clickGreenButton()
-            .checkNotificationIsDisplayed()
+        main.checkNotificationIsDisplayed()
 
         // 4. Смахнуть нотификацию и проверить, что она исчезла
+        // ИСПРАВЛЕНО: разбиваем цепочку на отдельные вызовы
         main.swipeNotification()
-            .checkNotificationIsGone()
+        main.checkNotificationIsGone()
     }
 
     @After

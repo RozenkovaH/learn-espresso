@@ -1,8 +1,8 @@
 package com.example.myawesomeapp
 
 import androidx.test.core.app.ActivityScenario
-import com.example.myawesomeapp.step.MainScreenStep
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.example.myawesomeapp.step.MainScreenStep
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
@@ -20,14 +20,6 @@ class MyAwesomeTests {
     }
 
     @Test
-//    fun checkMainScreen() {
-//        onView(
-//            allOf(
-//                withId(R.id.text_home),
-//                withText("This is home Fragment")
-//            )
-//        ).check(matches(isDisplayed()))
-//    }
 
     fun checkMainScreen() {
         main.checkMainScreenTextIsDisplayed()

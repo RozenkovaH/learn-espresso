@@ -2,8 +2,11 @@ package com.example.myawesomeapp.element
 
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.ViewInteraction
-import androidx.test.espresso.matcher.ViewMatchers.*
-import com.example.myawesomeapp.R // Добавляем импорт наших ресурсов
+import androidx.test.espresso.matcher.ViewMatchers.isDescendantOfA
+import androidx.test.espresso.matcher.ViewMatchers.withContentDescription
+import androidx.test.espresso.matcher.ViewMatchers.withId
+import androidx.test.espresso.matcher.ViewMatchers.withText
+import com.example.myawesomeapp.R
 import org.hamcrest.core.AllOf.allOf
 
 class ToolbarElement {
@@ -12,10 +15,11 @@ class ToolbarElement {
         return onView(withId(R.id.toolbar))
     }
 
+    // Только элементы тулбара (заголовки)
     fun homeTitle(): ViewInteraction {
         return onView(
             allOf(
-                withText("Home"),
+                withText(R.string.menu_home),
                 isDescendantOfA(withId(R.id.toolbar))
             )
         )
@@ -24,7 +28,7 @@ class ToolbarElement {
     fun galleryTitle(): ViewInteraction {
         return onView(
             allOf(
-                withText("Gallery"),
+                withText(R.string.menu_gallery),
                 isDescendantOfA(withId(R.id.toolbar))
             )
         )
@@ -33,7 +37,7 @@ class ToolbarElement {
     fun slideshowTitle(): ViewInteraction {
         return onView(
             allOf(
-                withText("Slideshow"),
+                withText(R.string.menu_slideshow),
                 isDescendantOfA(withId(R.id.toolbar))
             )
         )
@@ -60,7 +64,7 @@ class ToolbarElement {
     fun menuButton(): ViewInteraction {
         return onView(
             allOf(
-                withContentDescription("Open navigation drawer"),
+                withContentDescription(R.string.navigation_drawer_open),
                 isDescendantOfA(withId(R.id.toolbar))
             )
         )

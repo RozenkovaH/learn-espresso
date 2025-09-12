@@ -9,6 +9,7 @@ import org.hamcrest.Description
 import org.hamcrest.Matcher
 import org.hamcrest.Matchers.allOf
 import com.example.myawesomeapp.R
+import org.hamcrest.Matchers.containsString
 
 class GalleryElement {
 
@@ -18,15 +19,6 @@ class GalleryElement {
 
     fun galleryList(): ViewInteraction {
         return onView(withId(R.id.recycle_view))
-    }
-
-    fun allListItems(): ViewInteraction {
-        return onView(
-            allOf(
-                withId(R.id.item_title),
-                withText("My title")
-            )
-        )
     }
 
     // Простая функция для работы с индексом видимых элементов
@@ -59,8 +51,7 @@ class GalleryElement {
             )
         )
     }
-
     fun notificationWithText(text: String): ViewInteraction {
-        return onView(withText(text))
+        return onView(allOf(withText(containsString(text)), isDisplayed()))
     }
 }

@@ -23,7 +23,7 @@ class GalleryStep {
 
     fun clickGalleryMenuItem() {
         galleryElement.galleryMenuItem()
-            .perform(click())
+            .perform(click()) //Перед взаимодействием, желательно проверить отображение
     }
 
     fun checkGalleryMenuItemIsChecked() {
@@ -47,7 +47,7 @@ class GalleryStep {
     fun clickFirstListItem() {
         // Кликаем на первый видимый элемент (индекс 0)
         galleryElement.listItemByIndex(0)
-            .perform(click())
+            .perform(click()) // Перед взаимодействием, желательно проверить отображение
     }
 
     fun checkNotificationIsDisplayed(text: String) {
@@ -61,10 +61,8 @@ class GalleryStep {
             .check(matches(isDisplayed()))
     }
 
-    // Новый метод: свайп вправо чтобы скрыть уведомление
     fun swipeNotificationRight() {
-        // Свайпаем по уведомлению вправо чтобы скрыть его
-        onView(allOf(withText(containsString("clicked successfully!")), isDisplayed()))
+        galleryElement.notificationWithText("clicked successfully!")
             .perform(swipeRight())
         Thread.sleep(300)
     }
@@ -81,8 +79,7 @@ class GalleryStep {
         }
 
         // Ждем немного и кликаем на последний видимый элемент (индекс 6)
-        Thread.sleep(500)
-        galleryElement.listItemByIndex(6)
+        galleryElement.listItemByIndex(6) //Лучше испольовать функцию clickVisibleListItem, она содержит тот же код
             .perform(click())
     }
 

@@ -17,7 +17,7 @@ class NavigationStep {
         navigationElement.slideshowMenuItem()
             .perform(click())
     }
-    // ДОБАВЛЕНО ДЛЯ GALLERY ТЕСТА ↓
+
     fun checkGalleryMenuItemIsDisplayed() {
         navigationElement.galleryMenuItem()
             .check(matches(isDisplayed()))
@@ -32,5 +32,4 @@ class NavigationStep {
         navigationElement.homeMenuItem()
             .perform(click())
     }
-    // ДОБАВЛЕНО ДЛЯ GALLERY ТЕСТА ↑
 }
