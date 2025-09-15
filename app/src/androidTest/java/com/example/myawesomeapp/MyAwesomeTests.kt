@@ -20,7 +20,6 @@ class MyAwesomeTests {
     }
 
     @Test
-
     fun checkMainScreen() {
         main.checkMainScreenTextIsDisplayed()
     }

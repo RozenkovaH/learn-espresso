@@ -21,7 +21,6 @@ class GalleryElement {
         return onView(withId(R.id.recycle_view))
     }
 
-    // Простая функция для работы с индексом видимых элементов
     private fun withIndex(matcher: Matcher<View>, index: Int): Matcher<View> {
         return object : BaseMatcher<View>() {
             var currentIndex = 0
@@ -38,7 +37,6 @@ class GalleryElement {
         }
     }
 
-    // Метод для получения элемента по индексу (0-6 для видимых элементов)
     fun listItemByIndex(index: Int): ViewInteraction {
         return onView(
             withIndex(
@@ -51,6 +49,7 @@ class GalleryElement {
             )
         )
     }
+
     fun notificationWithText(text: String): ViewInteraction {
         return onView(allOf(withText(containsString(text)), isDisplayed()))
     }

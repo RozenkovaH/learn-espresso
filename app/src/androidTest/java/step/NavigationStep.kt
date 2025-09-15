@@ -27,9 +27,4 @@ class NavigationStep {
         navigationElement.galleryMenuItem()
             .perform(click())
     }
-
-    fun clickHomeMenuItem() {
-        navigationElement.homeMenuItem()
-            .perform(click())
-    }
 }

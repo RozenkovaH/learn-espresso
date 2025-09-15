@@ -26,19 +26,14 @@ class MenuValidationTest {
 
     @Test
     fun testMenuValidation() {
-        // Шаг 1: Запустить приложение (уже сделано в @Before)
-
-        // Шаг 2: Проверить тулбар с элементами
         toolbar.checkAllToolbarElements()
 
-        // Шаг 3: Открыть меню и проверить элементы
         mainScreen.openNavigationMenu()
+
         menu.checkAllMenuItemsAreDisplayed()
 
-        // Шаг 4: Вернуться на Home через меню
         menu.clickHomeMenuItem()
 
-        // Проверить что вернулись на главный экран
         mainScreen.checkMainScreenTextIsDisplayed()
     }
 

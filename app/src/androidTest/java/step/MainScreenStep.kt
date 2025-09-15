@@ -41,7 +41,7 @@ class MainScreenStep {
     }
 
     fun checkNotificationIsGone() {
-        Thread.sleep(1000) // Пауза для исчезновения нотификации
+        Thread.sleep(1000)
         mainElement.notification().check(doesNotExist())
     }
 

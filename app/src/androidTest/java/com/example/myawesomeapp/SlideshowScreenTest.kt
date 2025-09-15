@@ -15,7 +15,6 @@ import org.junit.runner.RunWith
 class SlideshowScreenTest {
     private lateinit var scenario: ActivityScenario<MainActivity>
 
-    // Инициализируем все шаги
     private val mainScreen = MainScreenStep()
     private val navigation = NavigationStep()
     private val slideshow = SlideshowStep()
@@ -27,20 +26,16 @@ class SlideshowScreenTest {
 
     @Test
     fun testSlideshowScreenNavigation() {
-        // Шаг 1: проверить что приложение запущено и мы на главном экране
         mainScreen.checkMainScreenTextIsDisplayed()
 
-        // Шаг 2: Кликнуть на боковое меню (гамбургер)
         mainScreen.openNavigationMenu()
 
-        // Шаг 3: проверить что меню открылось и есть пункт Slideshow
         navigation.checkSlideshowMenuItemIsDisplayed()
 
-        // Шаг 4: кликнуть на Slideshow
         navigation.clickSlideshowMenuItem()
 
-        // Шаг 5: Проверить, что мы оказались на экране Slideshow
         slideshow.checkToolbarHasTitle("Slideshow")
+
         slideshow.checkSlideshowTextIsDisplayed("This is slideshow Fragment")
     }
 

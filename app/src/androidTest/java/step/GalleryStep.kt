@@ -23,7 +23,7 @@ class GalleryStep {
 
     fun clickGalleryMenuItem() {
         galleryElement.galleryMenuItem()
-            .perform(click()) //Перед взаимодействием, желательно проверить отображение
+            .perform(click())
     }
 
     fun checkGalleryMenuItemIsChecked() {
@@ -45,9 +45,8 @@ class GalleryStep {
     }
 
     fun clickFirstListItem() {
-        // Кликаем на первый видимый элемент (индекс 0)
         galleryElement.listItemByIndex(0)
-            .perform(click()) // Перед взаимодействием, желательно проверить отображение
+            .perform(click())
     }
 
     fun checkNotificationIsDisplayed(text: String) {
@@ -68,22 +67,16 @@ class GalleryStep {
     }
 
     fun scrollToLastItemAndClick() {
-        // Сначала скрываем уведомление свайпом вправо
         swipeNotificationRight()
 
-        // Многократно скроллим вниз чтобы дойти до конца
         repeat(3) {
             galleryElement.galleryList()
                 .perform(swipeUp())
             Thread.sleep(300)
         }
-
-        // Ждем немного и кликаем на последний видимый элемент (индекс 6)
-        galleryElement.listItemByIndex(6) //Лучше испольовать функцию clickVisibleListItem, она содержит тот же код
-            .perform(click())
+        clickVisibleListItem(6)
     }
 
-    // Простой метод для клика по видимому элементу с индексом
     fun clickVisibleListItem(index: Int) {
         galleryElement.listItemByIndex(index)
             .perform(click())

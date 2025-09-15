@@ -7,10 +7,6 @@ import com.example.myawesomeapp.R
 
 class SlideshowElement {
 
-    fun toolbar(): ViewInteraction {
-        return onView(withId(R.id.toolbar))
-    }
-
     fun slideshowText(): ViewInteraction {
         return onView(withId(R.id.text_slideshow))
     }

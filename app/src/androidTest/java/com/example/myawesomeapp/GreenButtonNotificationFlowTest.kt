@@ -21,17 +21,14 @@ class GreenButtonNotificationFlowTest {
 
     @Test
     fun testGreenButtonAndNotification() {
-        // 2. Проверить, что на экране отображается зеленая кнопка
         main.checkGreenButtonIsDisplayed()
 
-        // 3. Нажать на зеленую кнопку и проверить нотификацию
-        // ИСПРАВЛЕНО: разбиваем цепочку на отдельные вызовы
         main.clickGreenButton()
+
         main.checkNotificationIsDisplayed()
 
-        // 4. Смахнуть нотификацию и проверить, что она исчезла
-        // ИСПРАВЛЕНО: разбиваем цепочку на отдельные вызовы
         main.swipeNotification()
+
         main.checkNotificationIsGone()
     }
 

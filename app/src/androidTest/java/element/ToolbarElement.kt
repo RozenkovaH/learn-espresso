@@ -15,7 +15,6 @@ class ToolbarElement {
         return onView(withId(R.id.toolbar))
     }
 
-    // Только элементы тулбара (заголовки)
     fun homeTitle(): ViewInteraction {
         return onView(
             allOf(
@@ -34,15 +33,6 @@ class ToolbarElement {
         )
     }
 
-    fun slideshowTitle(): ViewInteraction {
-        return onView(
-            allOf(
-                withText(R.string.menu_slideshow),
-                isDescendantOfA(withId(R.id.toolbar))
-            )
-        )
-    }
-
     fun titleWithText(title: String): ViewInteraction {
         return onView(
             allOf(
@@ -56,15 +46,6 @@ class ToolbarElement {
         return onView(
             allOf(
                 withContentDescription("Ещё"),
-                isDescendantOfA(withId(R.id.toolbar))
-            )
-        )
-    }
-
-    fun menuButton(): ViewInteraction {
-        return onView(
-            allOf(
-                withContentDescription(R.string.navigation_drawer_open),
                 isDescendantOfA(withId(R.id.toolbar))
             )
         )
