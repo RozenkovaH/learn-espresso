@@ -15,9 +15,9 @@ import org.junit.runner.RunWith
 class SlideshowScreenTest {
     private lateinit var scenario: ActivityScenario<MainActivity>
 
-    private val mainScreen = MainScreenStep()
-    private val navigation = NavigationStep()
-    private val slideshow = SlideshowStep()
+    private val mainScreenStep = MainScreenStep()
+    private val navigationStep = NavigationStep()
+    private val slideshowStep = SlideshowStep()
 
     @Before
     fun setup() {
@@ -26,17 +26,17 @@ class SlideshowScreenTest {
 
     @Test
     fun testSlideshowScreenNavigation() {
-        mainScreen.checkMainScreenTextIsDisplayed()
+        mainScreenStep.checkMainScreenTextIsDisplayed()
 
-        mainScreen.openNavigationMenu()
+        mainScreenStep.openNavigationMenu()
 
-        navigation.checkSlideshowMenuItemIsDisplayed()
+        navigationStep.checkSlideshowMenuItemIsDisplayed()
 
-        navigation.clickSlideshowMenuItem()
+        navigationStep.clickSlideshowMenuItem()
 
-        slideshow.checkToolbarHasTitle("Slideshow")
+        slideshowStep.checkToolbarHasTitle("Slideshow")
 
-        slideshow.checkSlideshowTextIsDisplayed("This is slideshow Fragment")
+        slideshowStep.checkSlideshowTextIsDisplayed("This is slideshow Fragment")
     }
 
     @After

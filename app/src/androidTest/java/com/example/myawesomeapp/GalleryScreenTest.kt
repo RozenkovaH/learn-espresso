@@ -15,9 +15,9 @@ import org.junit.runner.RunWith
 class GalleryScreenTest {
     private lateinit var scenario: ActivityScenario<MainActivity>
 
-    private val mainScreen = MainScreenStep()
-    private val navigation = NavigationStep()
-    private val gallery = GalleryStep()
+    private val mainScreenStep = MainScreenStep()
+    private val navigationStep = NavigationStep()
+    private val galleryStep = GalleryStep()
 
     @Before
     fun setup() {
@@ -26,26 +26,26 @@ class GalleryScreenTest {
 
     @Test
     fun testGalleryScreenNavigationAndInteractions() {
-        mainScreen.checkMainScreenIsDisplayed()
+        mainScreenStep.checkMainScreenIsDisplayed()
 
-        mainScreen.openNavigationMenu()
+        mainScreenStep.openNavigationMenu()
 
-        navigation.checkGalleryMenuItemIsDisplayed()
+        navigationStep.checkGalleryMenuItemIsDisplayed()
 
-        navigation.clickGalleryMenuItem()
+        navigationStep.clickGalleryMenuItem()
         Thread.sleep(1500)
 
-        gallery.checkGalleryScreenIsDisplayed()
+        galleryStep.checkGalleryScreenIsDisplayed()
 
-        gallery.checkToolbarTitleChangedFromHomeToGallery()
+        galleryStep.checkToolbarTitleChangedFromHomeToGallery()
 
-        gallery.clickVisibleListItem(0)
+        galleryStep.clickVisibleListItem(0)
 
-        gallery.checkNotificationContainsText("Item #1 clicked successfully!")
+        galleryStep.checkNotificationContainsText("Item #1 clicked successfully!")
 
-        gallery.scrollToLastItemAndClick()
+        galleryStep.scrollToLastItemAndClick()
 
-        gallery.checkNotificationContainsText("Item #10 clicked successfully!")
+        galleryStep.checkNotificationContainsText("Item #10 clicked successfully!")
     }
     @After
     fun tearDown() {

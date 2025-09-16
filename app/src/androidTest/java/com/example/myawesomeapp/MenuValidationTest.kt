@@ -15,9 +15,9 @@ import org.junit.runner.RunWith
 class MenuValidationTest {
     private lateinit var scenario: ActivityScenario<MainActivity>
 
-    private val mainScreen = MainScreenStep()
-    private val toolbar = ToolbarStep()
-    private val menu = MenuStep()
+    private val mainScreenStep = MainScreenStep()
+    private val toolbarStep = ToolbarStep()
+    private val menuStep = MenuStep()
 
     @Before
     fun setup() {
@@ -26,15 +26,15 @@ class MenuValidationTest {
 
     @Test
     fun testMenuValidation() {
-        toolbar.checkAllToolbarElements()
+        toolbarStep.checkAllToolbarElements()
 
-        mainScreen.openNavigationMenu()
+        mainScreenStep.openNavigationMenu()
 
-        menu.checkAllMenuItemsAreDisplayed()
+        menuStep.checkAllMenuItemsAreDisplayed()
 
-        menu.clickHomeMenuItem()
+        menuStep.clickHomeMenuItem()
 
-        mainScreen.checkMainScreenTextIsDisplayed()
+        mainScreenStep.checkMainScreenTextIsDisplayed()
     }
 
     @After

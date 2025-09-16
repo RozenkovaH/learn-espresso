@@ -1,15 +1,12 @@
 package com.example.myawesomeapp.element
 
-import android.view.View
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.ViewInteraction
 import androidx.test.espresso.matcher.ViewMatchers.*
-import org.hamcrest.BaseMatcher
-import org.hamcrest.Description
-import org.hamcrest.Matcher
 import org.hamcrest.Matchers.allOf
 import com.example.myawesomeapp.R
 import org.hamcrest.Matchers.containsString
+import com.example.myawesomeapp.element.CustomMatchers.withIndex
 
 class GalleryElement {
 
@@ -19,22 +16,6 @@ class GalleryElement {
 
     fun galleryList(): ViewInteraction {
         return onView(withId(R.id.recycle_view))
-    }
-
-    private fun withIndex(matcher: Matcher<View>, index: Int): Matcher<View> {
-        return object : BaseMatcher<View>() {
-            var currentIndex = 0
-
-            override fun describeTo(description: Description) {
-                description.appendText("with index: ")
-                description.appendValue(index)
-                matcher.describeTo(description)
-            }
-
-            override fun matches(item: Any): Boolean {
-                return matcher.matches(item) && currentIndex++ == index
-            }
-        }
     }
 
     fun listItemByIndex(index: Int): ViewInteraction {

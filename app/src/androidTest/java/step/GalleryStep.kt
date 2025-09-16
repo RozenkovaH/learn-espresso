@@ -11,6 +11,8 @@ import com.example.myawesomeapp.element.GalleryElement
 import com.example.myawesomeapp.element.ToolbarElement
 import org.hamcrest.Matchers.allOf
 import org.hamcrest.Matchers.containsString
+import androidx.test.espresso.contrib.RecyclerViewActions
+import androidx.recyclerview.widget.RecyclerView
 
 class GalleryStep {
     private val galleryElement = GalleryElement()
@@ -68,12 +70,11 @@ class GalleryStep {
 
     fun scrollToLastItemAndClick() {
         swipeNotificationRight()
-
-        repeat(3) {
+        val lastIndex = 9
             galleryElement.galleryList()
-                .perform(swipeUp())
+                .perform(
+                        RecyclerViewActions.scrollToPosition<RecyclerView.ViewHolder>(lastIndex))
             Thread.sleep(300)
-        }
         clickVisibleListItem(6)
     }
 
