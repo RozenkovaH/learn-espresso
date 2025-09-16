@@ -12,7 +12,7 @@ import org.junit.runner.RunWith
 class MyAwesomeTests {
     private lateinit var scenario: ActivityScenario<MainActivity>
 
-    private val main = MainScreenStep()
+    private val mainScreenStep = MainScreenStep()
 
     @Before
     fun setup() {
@@ -21,7 +21,7 @@ class MyAwesomeTests {
 
     @Test
     fun checkMainScreen() {
-        main.checkMainScreenTextIsDisplayed()
+        mainScreenStep.checkMainScreenTextIsDisplayed()
     }
 
     @After

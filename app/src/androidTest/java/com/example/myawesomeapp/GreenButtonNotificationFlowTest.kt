@@ -12,7 +12,7 @@ import org.junit.runner.RunWith
 class GreenButtonNotificationFlowTest {
     private lateinit var scenario: ActivityScenario<MainActivity>
 
-    private val main = MainScreenStep()
+    private val mainScreenStep = MainScreenStep()
 
     @Before
     fun setup() {
@@ -21,15 +21,15 @@ class GreenButtonNotificationFlowTest {
 
     @Test
     fun testGreenButtonAndNotification() {
-        main.checkGreenButtonIsDisplayed()
+        mainScreenStep.checkGreenButtonIsDisplayed()
 
-        main.clickGreenButton()
+        mainScreenStep.clickGreenButton()
 
-        main.checkNotificationIsDisplayed()
+        mainScreenStep.checkNotificationIsDisplayed()
 
-        main.swipeNotification()
+        mainScreenStep.swipeNotification()
 
-        main.checkNotificationIsGone()
+        mainScreenStep.checkNotificationIsGone()
     }
 
     @After
