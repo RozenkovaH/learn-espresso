@@ -1,13 +1,11 @@
 package com.example.myawesomeapp
 
 import androidx.test.core.app.ActivityScenario
-import androidx.test.espresso.Espresso.onView
-import androidx.test.espresso.assertion.ViewAssertions.matches
-import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
-import androidx.test.espresso.matcher.ViewMatchers.withId
-import androidx.test.espresso.matcher.ViewMatchers.withText
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import org.hamcrest.core.AllOf.allOf
+import com.example.myawesomeapp.step.MainScreenStep
+import com.example.myawesomeapp.step.MenuScreenStep
+import com.example.myawesomeapp.step.SlideshowStep
+import com.example.myawesomeapp.step.ToolbarStep
 import org.junit.After
 import org.junit.Assert.*
 import org.junit.Before
@@ -18,6 +16,8 @@ import org.junit.runner.RunWith
 class MyAwesomeTests {
     private lateinit var scenario: ActivityScenario<MainActivity>
 
+    private val main = MainScreenStep()
+
     @Before
     fun setup() {
         scenario = ActivityScenario.launch(MainActivity::class.java)
@@ -25,12 +25,19 @@ class MyAwesomeTests {
 
     @Test
     fun checkMainScreen() {
-        onView(
-            allOf(
-                withId(R.id.text_home),
-                withText("This is home Fragment")
-            )
-        ).check(matches(isDisplayed()))
+        main.checkMainScreenTextIsDisplayed()
+    }
+
+    @Test
+    fun testSlideshowScreen() {
+        val toolbar = ToolbarStep()
+        val menu = MenuScreenStep()
+        val slideshow = SlideshowStep()
+
+        toolbar.clickToolbarMenuButton()
+        menu.clickSlideshowButton()
+        slideshow.checkSlideshowHeadingTextIsDisplayed()
+        slideshow.checkSlideshowScreenTextIsDisplayed()
     }
 
     @After
